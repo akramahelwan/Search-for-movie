@@ -1,0 +1,180 @@
+/* index.css — Modern Glass Movie Search UI | by Akrama */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #0a0f1f;
+  --card-color: rgba(255, 255, 255, 0.07);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --accent: #00ffcc;
+  --text-main: #f8f9fc;
+  --text-muted: #a0a8b8;
+  --radius: 18px;
+  --max-width: 900px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at 20% 30%, #152340, #050a15 70%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 15px;
+}
+
+/* ===== Title ===== */
+h2 {
+  font-size: 28px;
+  color: var(--accent);
+  margin-bottom: 30px;
+  text-shadow: 0 2px 12px rgba(0, 255, 204, 0.2);
+}
+
+/* ===== Search bar ===== */
+#search_input {
+  width: 65%;
+  max-width: 400px;
+  padding: 14px 16px;
+  border-radius: 12px 0 0 12px;
+  border: none;
+  outline: none;
+  background: var(--card-color);
+  color: var(--text-main);
+  font-size: 15px;
+  transition: 0.3s;
+  backdrop-filter: blur(6px);
+}
+
+#search_input::placeholder {
+  color: var(--text-muted);
+}
+
+#search_input:focus {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+#search_btn {
+  padding: 14px 20px;
+  border-radius: 0 12px 12px 0;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--accent);
+  color: #031015;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+#search_btn:hover {
+  background: #00e6b8;
+  transform: translateY(-1px);
+}
+
+/* ===== Movie Title ===== */
+#h1 {
+  margin: 35px 0 20px;
+  font-size: 26px;
+  text-align: center;
+  color: #ff0000;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== Container Div ===== */
+#container_div {
+  width: 100%;
+  max-width: var(--max-width);
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  transition: 0.4s;
+}
+
+#container_div:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== Poster (Right Side) ===== */
+#container_div img {
+  width: 240px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  transition: 0.3s;
+}
+
+#container_div img:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Info (Left Side) ===== */
+#paragraph {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+#paragraph strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 850px) {
+  #container_div {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  #container_div img {
+    width: 70%;
+    max-width: 300px;
+  }
+
+  #paragraph {
+    font-size: 14px;
+  }
+
+  #search_input {
+    width: 60%;
+  }
+
+  #h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  #search_input {
+    width: 70%;
+    font-size: 13px;
+  }
+
+  #search_btn {
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+
+  #container_div img {
+    width: 90%;
+  }
+}
